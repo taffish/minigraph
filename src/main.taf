@@ -1,0 +1,2 @@
+<taf-app:container:ghcr.io/taffish/minigraph:0.21-r1>
+minigraph ::*ARGV*::
