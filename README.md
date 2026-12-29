@@ -1,61 +1,46 @@
 # minigraph
 
-`minigraph` packages upstream Minigraph for TAFFISH.
+minigraph builds pangenome graphs from assemblies and maps sequences to linear or graph references.
 
-Package identity:
+> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
 
-- name: `minigraph`
-- command: `taf-minigraph`
-- kind: `tool`
-- version: `0.21-r1`
-- license: Apache-2.0
-- upstream: https://github.com/lh3/minigraph
-- upstream release: `v0.21`
-- runtime version: `minigraph --version` reports `0.21-r606`
-- image: `ghcr.io/taffish/minigraph:0.21-r1`
+**TAFFISH Tool** · `minigraph` · `0.21-r1` · [Upstream](https://github.com/lh3/minigraph) · [TAFFISH Hub](https://taffish.github.io/en/apps/minigraph/0.21-r1/)
 
-## What This App Packages
+**[Installation](#installation) · [Data and Databases](#data-and-databases) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
-Minigraph is a sequence-to-graph mapper and reference pangenome graph
-constructor. It maps query sequences to linear FASTA references or GFA/rGFA
-graphs, incrementally augments graphs from assemblies, emits PAF/GAF/GFA, and
-can call per-sample paths through bubbles with `--call`.
+## Installation
 
-This TAFFISH image builds upstream Minigraph `v0.21` from the official GitHub
-tag and includes:
+New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
 
-- `minigraph 0.21-r606`
-- upstream `misc/mgutils.js`, `misc/mgutils-es6.js`, and `misc/gafcall.js`
-- `k8 1.2` so the bundled JavaScript helpers can run directly
-- upstream README, NEWS, man page, license, and small mitochondrial test data
+Container platforms: `linux/amd64`, `linux/arm64`.
 
-## Scope
+```sh
+taf update
+taf install minigraph 0.21-r1
+```
 
-This app supports:
+## Data and Databases
 
-- sequence-to-sequence mapping, similar in spirit to minimap2 without full
-  minimap2 feature parity
-- sequence-to-graph mapping against GFA/rGFA input
-- incremental graph generation with presets such as `-cxggs`
-- assembly-to-graph mapping and bubble path calling with `-xasm --call`
-- direct command-mode access to bundled helper scripts and `k8`
+### Resources, Databases, and Platform
 
-This app does not:
+No external database, network service, GPU, or bundled reference genome is
+required at run time. Native container builds are requested for `linux/amd64`
+and `linux/arm64`.
 
-- bundle production pangenome graphs, reference genomes, AGC archives, or human
-  MHC cookbook data
-- bundle `gfatools`; use the separate `taf-gfatools` app for `bubble`,
-  `gfa2fa`, `gfa2bed`, and related GFA post-processing
-- replace manual graph/SV curation or full scientific validation on production
-  assemblies
+CPU, memory, and disk requirements scale with graph size, assembly size, and
+thread count. The upstream README notes that graph generation for large human
+assembly collections can be multi-day work on many CPU cores; the smoke test
+uses only small mitochondrial fixtures.
 
-## Container Contents
+## Quick Start
 
-- `minigraph`: upstream mapper and graph constructor
-- `mgutils.js`, `mgutils-es6.js`, `gafcall.js`: upstream helper scripts
-- `k8`: JavaScript runtime used by the helper scripts
-- `/usr/local/share/minigraph/testdata/`: upstream small mitochondrial fixtures
-- `/usr/local/share/doc/minigraph/`: upstream README and NEWS
+Use `ref.fa` as the linear reference and `query.fa` as the query FASTA.
+
+```sh
+taf-minigraph-v0.21-r1 minigraph ref.fa query.fa > out.paf
+```
+
+Inspect the PAF mappings in `out.paf`.
 
 ## Usage
 
@@ -106,7 +91,7 @@ taf-gfatools gfatools bubble graph.gfa > bubbles.bed
 taf-gfatools gfatools gfa2fa -s graph.gfa > stable.fa
 ```
 
-## Command Mode
+### Command Mode
 
 TAFFISH command mode is enabled. Option-leading calls such as
 `taf-minigraph -cxggs ...` go to the default `minigraph` command. Explicit
@@ -123,7 +108,17 @@ should prefer the explicit `taf-minigraph minigraph ...` form for normal
 analysis runs. The shorter default-command form is mainly useful when the
 first Minigraph argument is an option, for example `taf-minigraph -cxggs ...`.
 
-## Inputs
+### TAFFISH help
+
+```sh
+taf-minigraph-v0.21-r1 --help
+```
+
+See [this release on TAFFISH Hub](https://taffish.github.io/en/apps/minigraph/0.21-r1/) for the original help and, where available, structured guides, parameters and command previews.
+
+## Inputs and Outputs
+
+### Inputs
 
 | Input | Meaning | Notes |
 | --- | --- | --- |
@@ -131,7 +126,7 @@ first Minigraph argument is an option, for example `taf-minigraph -cxggs ...`.
 | GFA/rGFA | graph reference input | rGFA is preferred for reference-coordinate interpretation |
 | BED-like call output | helper-script input for merge/VCF workflows | produced by `minigraph -xasm --call` |
 
-## Output Notes
+### Output Notes
 
 Minigraph writes mappings or graph output to stdout by default. Common outputs
 include:
@@ -145,18 +140,83 @@ Use shell redirection or `-o FILE` where upstream supports it. Large graph
 generation runs can produce large stdout and stderr logs; redirect both in
 production workflows.
 
-## Resources, Databases, and Platform
+## Technical Details
 
-No external database, network service, GPU, or bundled reference genome is
-required at run time. Native container builds are requested for `linux/amd64`
-and `linux/arm64`.
+Release: [v0.21-r1](https://github.com/taffish/minigraph/tree/v0.21-r1) · [Package manifest](https://github.com/taffish/minigraph/blob/1a592ae1b9c778e27d09b8bab88b8e5e8b4c5948/taffish.toml) · Image: `ghcr.io/taffish/minigraph:0.21-r1`
 
-CPU, memory, and disk requirements scale with graph size, assembly size, and
-thread count. The upstream README notes that graph generation for large human
-assembly collections can be multi-day work on many CPU cores; the smoke test
-uses only small mitochondrial fixtures.
+<details>
+<summary>Package overview</summary>
 
-## Boundaries
+`minigraph` packages upstream Minigraph for TAFFISH.
+
+Package identity:
+
+- name: `minigraph`
+- command: `taf-minigraph`
+- kind: `tool`
+- version: `0.21-r1`
+- license: Apache-2.0
+- upstream: https://github.com/lh3/minigraph
+- upstream release: `v0.21`
+- runtime version: `minigraph --version` reports `0.21-r606`
+- image: `ghcr.io/taffish/minigraph:0.21-r1`
+
+</details>
+
+<details>
+<summary>What This App Packages</summary>
+
+Minigraph is a sequence-to-graph mapper and reference pangenome graph
+constructor. It maps query sequences to linear FASTA references or GFA/rGFA
+graphs, incrementally augments graphs from assemblies, emits PAF/GAF/GFA, and
+can call per-sample paths through bubbles with `--call`.
+
+This TAFFISH image builds upstream Minigraph `v0.21` from the official GitHub
+tag and includes:
+
+- `minigraph 0.21-r606`
+- upstream `misc/mgutils.js`, `misc/mgutils-es6.js`, and `misc/gafcall.js`
+- `k8 1.2` so the bundled JavaScript helpers can run directly
+- upstream README, NEWS, man page, license, and small mitochondrial test data
+
+</details>
+
+<details>
+<summary>Scope</summary>
+
+This app supports:
+
+- sequence-to-sequence mapping, similar in spirit to minimap2 without full
+  minimap2 feature parity
+- sequence-to-graph mapping against GFA/rGFA input
+- incremental graph generation with presets such as `-cxggs`
+- assembly-to-graph mapping and bubble path calling with `-xasm --call`
+- direct command-mode access to bundled helper scripts and `k8`
+
+This app does not:
+
+- bundle production pangenome graphs, reference genomes, AGC archives, or human
+  MHC cookbook data
+- bundle `gfatools`; use the separate `taf-gfatools` app for `bubble`,
+  `gfa2fa`, `gfa2bed`, and related GFA post-processing
+- replace manual graph/SV curation or full scientific validation on production
+  assemblies
+
+</details>
+
+<details>
+<summary>Container Contents</summary>
+
+- `minigraph`: upstream mapper and graph constructor
+- `mgutils.js`, `mgutils-es6.js`, `gafcall.js`: upstream helper scripts
+- `k8`: JavaScript runtime used by the helper scripts
+- `/usr/local/share/minigraph/testdata/`: upstream small mitochondrial fixtures
+- `/usr/local/share/doc/minigraph/`: upstream README and NEWS
+
+</details>
+
+<details>
+<summary>Boundaries</summary>
 
 This app is the Minigraph command-line runtime plus upstream helper scripts.
 It intentionally keeps `gfatools` as a separate TAFFISH app because `gfatools`
@@ -168,16 +228,10 @@ Minigraph recipes, but cookbook-scale workflows may still require external data
 such as AGC archives, GNU parallel, or project-specific graph inputs prepared
 outside this app.
 
-## Troubleshooting
+</details>
 
-- `taf-minigraph --help` shows the TAFFISH help. Run `taf-minigraph` or
-  `taf-minigraph -- --version` for upstream usage/version.
-- Minigraph does not implement `--help`; with no arguments it prints its usage.
-- If `gfatools bubble` or `gfatools gfa2fa` is needed, install/use
-  `taf-gfatools` instead of expecting those commands in this image.
-- Use `-t` to control threads and redirect stdout/stderr for large graph runs.
-
-## Testing
+<details>
+<summary>Testing</summary>
 
 The smoke test covers:
 
@@ -192,7 +246,22 @@ The smoke test covers:
 The smoke test is small, deterministic, and offline. It does not replace full
 scientific validation on real pangenome graphs or production assemblies.
 
+</details>
+
+## Troubleshooting
+
+- `taf-minigraph --help` shows the TAFFISH help. Run `taf-minigraph` or
+  `taf-minigraph -- --version` for upstream usage/version.
+- Minigraph does not implement `--help`; with no arguments it prints its usage.
+- If `gfatools bubble` or `gfatools gfa2fa` is needed, install/use
+  `taf-gfatools` instead of expecting those commands in this image.
+- Use `-t` to control threads and redirect stdout/stderr for large graph runs.
+
 ## License and Citation
+
+TAFFISH packaging: `Apache-2.0`.
+
+Upstream license information: MIT.
 
 TAFFISH app packaging: Apache-2.0.
 
@@ -208,3 +277,7 @@ Upstream resources:
 - https://github.com/lh3/minigraph
 - https://github.com/lh3/minigraph/releases/tag/v0.21
 - https://github.com/lh3/gfatools
+
+### Citing TAFFISH
+
+Han K et al. [TAFFISH: shell-native command-level reproducibility for bioinformatics](https://doi.org/10.1093/bioinformatics/btag825). *Bioinformatics*. 2026;42(12):btag825.
