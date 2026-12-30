@@ -8,6 +8,10 @@ minigraph builds pangenome graphs from assemblies and maps sequences to linear o
 
 **[Installation](#installation) · [Data and Databases](#data-and-databases) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
+## What's Included
+
+Minigraph 0.21 defaults to `minigraph` for graph construction and sequence-to-graph alignment. Name a script after the launcher for related file operations. `mgutils.js` handles BED and GAF utilities, `mgutils-es6.js` includes `merge2vcf` and `gafcall.js` handles GAF and VCF. Supply your own reference data.
+
 ## Installation
 
 New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
