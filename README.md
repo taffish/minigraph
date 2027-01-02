@@ -8,7 +8,7 @@ minigraph is developed by the [minigraph project](https://github.com/lh3/minigra
 
 **TAFFISH Tool** · `minigraph` · `0.21-r1`
 
-📖 **Documentation** — Find installation instructions and package help on [TAFFISH Hub](https://taffish.github.io/en/apps/minigraph/0.21-r1/).\
+📖 **Usage guide** — See how to install and use this version on [TAFFISH Hub](https://taffish.github.io/en/apps/minigraph/0.21-r1/).\
 📦 **Container images** — Available on [Docker Hub](https://hub.docker.com/r/taffish/minigraph) and [GHCR](https://github.com/taffish/minigraph/pkgs/container/minigraph).
 
 **[Installation](#installation) · [Data and Databases](#data-and-databases) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
