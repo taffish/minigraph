@@ -2,9 +2,14 @@
 
 minigraph builds pangenome graphs from assemblies and maps sequences to linear or graph references.
 
-> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
+minigraph is developed by the [minigraph project](https://github.com/lh3/minigraph). [TAFFISH](https://taffish.com) maintains this package and its container images.
 
-**TAFFISH Tool** · `minigraph` · `0.21-r1` · [Upstream](https://github.com/lh3/minigraph) · [TAFFISH Hub](https://taffish.github.io/en/apps/minigraph/0.21-r1/)
+> If you find TAFFISH useful in your research, please [cite our paper](https://doi.org/10.1093/bioinformatics/btag825).
+
+**TAFFISH Tool** · `minigraph` · `0.21-r1`
+
+📖 **Documentation** — Find installation instructions and package help on [TAFFISH Hub](https://taffish.github.io/en/apps/minigraph/0.21-r1/).\
+📦 **Container images** — Available on [Docker Hub](https://hub.docker.com/r/taffish/minigraph) and [GHCR](https://github.com/taffish/minigraph/pkgs/container/minigraph).
 
 **[Installation](#installation) · [Data and Databases](#data-and-databases) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
